@@ -8,16 +8,8 @@
   const controls = section.querySelector('.contact-review-controls');
   const pause = section.querySelector('[data-contact-review-pause]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const layout = section.closest('.contact-layout');
-  const form = layout?.querySelector('#inquiry');
   let perPage = 1, timer = 0, visible = false, userPaused = false;
-  function matchFormHeight() {
-    const columns = getComputedStyle(layout).gridTemplateColumns.trim().split(/\s+/);
-    if (form && columns.length === 2) section.style.setProperty('--review-form-height', `${form.getBoundingClientRect().height}px`);
-    else section.style.removeProperty('--review-form-height');
-  }
   function measure() {
-    matchFormHeight();
     perPage = viewport.clientWidth >= 450 ? 2 : 1;
     section.style.setProperty('--contact-review-card-width', `${(viewport.clientWidth - (perPage - 1) * 14) / perPage}px`);
     viewport.scrollLeft = 0;
@@ -58,7 +50,6 @@
   });
   new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }).observe(section);
   new ResizeObserver(measure).observe(viewport);
-  if (form) new ResizeObserver(matchFormHeight).observe(form);
   window.addEventListener('resize', measure, {passive: true});
   document.fonts?.ready.then(measure);
   document.addEventListener('visibilitychange', schedule);
