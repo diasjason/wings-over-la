@@ -202,8 +202,15 @@ if (inquiryForm) {
   const inquiryTopic = inquiryParams.get('subject')?.trim().slice(0, 160);
   const inquiryMessage = inquiryForm.querySelector('#message');
   if (inquiryTopic && inquiryMessage && !inquiryMessage.value) inquiryMessage.value = `I’d like to ask about ${inquiryTopic}.`;
+  const inquiryPhone = inquiryForm.querySelector('#phone');
+  inquiryPhone?.addEventListener('input', () => inquiryPhone.setCustomValidity(''));
+  inquiryForm.querySelectorAll('[name="sms_service_consent"], [name="sms_marketing_consent"]').forEach(box => box.addEventListener('change', () => inquiryPhone?.setCustomValidity('')));
   inquiryForm.addEventListener('submit', async e => {
+    const wantsSms = [...inquiryForm.querySelectorAll('[name="sms_service_consent"], [name="sms_marketing_consent"]')].some(box => box.checked);
+    if (window.__CSIQ_INQUIRY_CONNECTED && !wantsSms) return;
     e.preventDefault();
+    if (wantsSms) e.stopImmediatePropagation();
+    inquiryPhone?.setCustomValidity(wantsSms && !inquiryPhone.value.trim() ? 'Enter your mobile number to consent to texts.' : '');
     if (!inquiryForm.reportValidity()) return;
     setSubmitBusy(inquiryForm, true);
     const data = new FormData(inquiryForm);
@@ -230,7 +237,9 @@ Phone: ${value('phone') || 'Not provided'}
 Goals and experience:
 ${value('message') || 'I would like to discuss my options with the team.'}
 
-I request an email or phone response to this inquiry using the contact details above.
+I request an email or phone response to this inquiry using the contact details above. Text messages are permitted only for the SMS categories selected below.
+
+${formatSmsConsentRecord(stampSmsConsentFields(inquiryForm))}
 
 Thank you,
 ${value('name')}`;
@@ -375,7 +384,7 @@ function chatWouldInterrupt() {
     !!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');
 }
 function showChatPeek() {
-  if (!chatPromptAllowed || !chatPanel?.hidden || !chatTeaser?.hidden || chatPromptState.handled || chatWouldInterrupt()) return;
+  if (window.__CSIQ_CHAT_READY || !chatPromptAllowed || !chatPanel?.hidden || !chatTeaser?.hidden || chatPromptState.handled || chatWouldInterrupt()) return;
   chatTeaser.hidden = false;
   if (chatLiveStatus) chatLiveStatus.textContent = 'Have a question? Ask our AI assistant. This preview offers three sample answers.';
   animateInterface(chatTeaser, [

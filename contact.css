@@ -4,6 +4,9 @@
 #inquiry-form .consent strong{display:block;color:#183653;font-size:13px;margin-bottom:5px;font-weight:700}
 #inquiry-form .consent .consent-copy{display:block}
 #inquiry-form .consent a{text-decoration:underline;text-underline-offset:3px}
+#inquiry-form .sms-consent-group { margin-top: 18px; }
+#inquiry-form .sms-consent-group .consent { display: flex; align-items: flex-start; }
+#inquiry-form .sms-consent-disclosures { margin: 10px 0 0; font-size: 11px; line-height: 1.5; }
 .contact-layout { align-items: start; gap: 32px; }
 body.interior-page main > .section-tight:first-child { padding: 24px 0; }
 body.interior-page main > .section-tight:first-child h1 { font-size: 32px; line-height: 1.15; }
@@ -164,7 +167,12 @@ body.interior-page main > .section:has(.contact-layout) { padding-top: 24px; }
 }
 .aviation-theme .contact-review-marquee .review-summary > .contact-review-stars { font-size: 20px; text-shadow: 0 0 12px rgb(198 164 103 / .45); }
 @media (min-width: 821px) {
-  .contact-review-marquee { height: auto; grid-template-rows: auto auto auto auto auto; }
+  .contact-layout { grid-template-areas: "reviews inquiry" "details ."; }
+  .contact-layout #contact-details { display: contents; }
+  .contact-layout #inquiry { grid-area: inquiry; align-self: stretch; }
+  .contact-layout #reviews { grid-area: reviews; align-self: stretch; }
+  .contact-layout .contact-details-below { grid-area: details; margin-top: 0; }
+  .contact-review-marquee { height: auto; grid-template-rows: auto auto 1fr auto auto; }
   .contact-review-marquee .contact-review-viewport { height: auto; min-height: 240px; }
   .contact-review-marquee .contact-review-track { height: auto; }
 }
