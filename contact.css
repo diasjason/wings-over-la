@@ -18,7 +18,7 @@ body.interior-page main > .section:has(.contact-layout) { padding-top: 24px; }
 .contact-layout .form-grid { gap: 12px; }
 .contact-layout .field { gap: 5px; }
 .contact-layout .field textarea { min-height: 72px; }
-#inquiry-form button[type="submit"] { width: 100%; min-height: 44px; }
+#inquiry-form button[type="submit"] { width: 100%; min-height: 44px; margin-top: 16px; }
 #inquiry-form .form-notice { margin-top: 8px; font-size: 11px; line-height: 1.45; }
 .contact-layout #reviews { margin-top: 0; }
 .contact-details-below { margin-top: 32px; }
