@@ -12,7 +12,7 @@ async function setup({connect, chat = false}) {
   const window = {};
   vm.runInNewContext(source, {window, document, console, Promise, Set});
   const ready = window.ClientScaleIQ.find(call => call[0] === 'on' && call[1] === 'ready')[2];
-  window.ClientScaleIQ.forms = {connect: () => connect(statuses)};
+  window.ClientScaleIQ.forms = {connect: options => connect(statuses, options)};
   ready();
   await new Promise(resolve => setImmediate(resolve));
   return {window, elements};
@@ -30,4 +30,10 @@ test('SDK only takes over after form and chat are present', async () => {
   assert.equal(window.__CSIQ_INQUIRY_CONNECTED, true);
   assert.equal(window.__CSIQ_CHAT_READY, true);
   assert.equal(elements['wings-chat-launcher'].hidden, true);
+});
+test('SDK maps the training-interest selector to the goal custom field', async () => {
+  let options;
+  await setup({connect: (statuses, config) => { options = config; statuses.push({}); }});
+  assert.equal(options.target, '#inquiry-form');
+  assert.equal(options.mapping.goal, '#goal');
 });

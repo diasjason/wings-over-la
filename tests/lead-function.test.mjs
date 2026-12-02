@@ -68,6 +68,7 @@ test('forwards a contact lead with both optional SMS choices unchecked', async (
     assert.equal(delivered.body.consent.sms_marketing_consent, false);
     assert.equal(delivered.body.consent_ip, '203.0.113.25');
     assert.equal(delivered.body.form_type, 'contact');
+    assert.equal(delivered.body.interest, base.goal);
     assert.ok(!delivered.body.consent.sms_marketing_consent);
   } finally { globalThis.fetch = oldFetch; }
 });
