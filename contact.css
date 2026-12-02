@@ -167,7 +167,12 @@ body.interior-page main > .section:has(.contact-layout) { padding-top: 24px; }
 }
 .aviation-theme .contact-review-marquee .review-summary > .contact-review-stars { font-size: 20px; text-shadow: 0 0 12px rgb(198 164 103 / .45); }
 @media (min-width: 821px) {
-  .contact-review-marquee { height: auto; grid-template-rows: auto auto auto auto auto; }
+  .contact-layout { grid-template-areas: "reviews inquiry" "details ."; }
+  .contact-layout #contact-details { display: contents; }
+  .contact-layout #inquiry { grid-area: inquiry; align-self: stretch; }
+  .contact-layout #reviews { grid-area: reviews; align-self: stretch; }
+  .contact-layout .contact-details-below { grid-area: details; margin-top: 0; }
+  .contact-review-marquee { height: auto; grid-template-rows: auto auto 1fr auto auto; }
   .contact-review-marquee .contact-review-viewport { height: auto; min-height: 240px; }
   .contact-review-marquee .contact-review-track { height: auto; }
 }
