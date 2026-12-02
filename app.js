@@ -343,15 +343,6 @@ pathTabs.forEach((tab, index) => {
   });
 });
 
-if (window.__CSIQ_SDK && window.__CSIQ_SDK.chat) {
-  ['wings-chat-launcher', 'wings-chat', 'wings-chat-teaser', 'chat-live-status'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.hidden = true;
-    el.setAttribute('hidden', '');
-    el.setAttribute('aria-hidden', 'true');
-  });
-} else {
 // Pre-launch AI simulation: only these three preset questions; no SDK or network calls.
 const chatLauncher = document.querySelector('#wings-chat-launcher');
 const chatPanel = document.querySelector('#wings-chat');
@@ -393,7 +384,7 @@ function chatWouldInterrupt() {
     !!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');
 }
 function showChatPeek() {
-  if (!chatPromptAllowed || !chatPanel?.hidden || !chatTeaser?.hidden || chatPromptState.handled || chatWouldInterrupt()) return;
+  if (window.__CSIQ_CHAT_READY || !chatPromptAllowed || !chatPanel?.hidden || !chatTeaser?.hidden || chatPromptState.handled || chatWouldInterrupt()) return;
   chatTeaser.hidden = false;
   if (chatLiveStatus) chatLiveStatus.textContent = 'Have a question? Ask our AI assistant. This preview offers three sample answers.';
   animateInterface(chatTeaser, [
@@ -510,8 +501,6 @@ quickQuestions.forEach(button => {
     }
   });
 });
-
-}
 
 // Progressive motion: content is visible by default and reveals only once.
 const interfaceAnimations = new Set();

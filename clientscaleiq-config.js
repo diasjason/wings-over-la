@@ -11,54 +11,37 @@ window.ClientScaleIQ.push(['init', {
   chat: { enabled: true }
 }]);
 
-(function connectInquiryForm() {
-  function connect() {
-    if (window.__CSIQ_INQUIRY_CONNECTED) return;
-    if (!document.querySelector('#inquiry-form')) return;
-    if (typeof window.ClientScaleIQ?.forms?.connect !== 'function') return;
-    window.ClientScaleIQ.forms.connect({
+// Do not disable the existing form or sample chat until the SDK is actually ready.
+window.ClientScaleIQ.push(['on', 'ready', function () {
+  function activate() {
+    const chat = document.querySelector('#clientscaleiq-floating-stack [data-csiq-slot="launcher"]');
+    if (window.__CSIQ_SDK.chat && chat) {
+      window.__CSIQ_CHAT_READY = true;
+      ['wings-chat-launcher', 'wings-chat', 'wings-chat-teaser', 'chat-live-status'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.hidden = true;
+      });
+    }
+    const form = document.querySelector('#inquiry-form');
+    if (!form || !window.__CSIQ_SDK.connectInquiry) return;
+    const oldStatuses = new Set(form.querySelectorAll('[role="status"][aria-live="assertive"]'));
+    Promise.resolve().then(function () { return window.ClientScaleIQ.forms.connect({
       target: '#inquiry-form',
       mapping: {
-        name: '#name',
-        email: '#email',
-        phone: '#phone',
-        message: '#message',
-        goal: '#goal',
-        sms_service_consent: '#sms-service-consent',
+        name: '#name', email: '#email', phone: '#phone', message: '#message',
+        goal: '#goal', sms_service_consent: '#sms-service-consent',
         sms_marketing_consent: '#sms-marketing-consent'
       }
-    });
-    window.__CSIQ_INQUIRY_CONNECTED = true;
-  }
-
-  function attempt() {
-    connect();
-    if (window.__CSIQ_INQUIRY_CONNECTED) return;
-    const loader = document.querySelector('script[src*="cdn.clientscaleiq.com"]');
-    if (loader && !loader.dataset.csiqLoadHooked) {
-      loader.dataset.csiqLoadHooked = '1';
-      loader.addEventListener('load', connect);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', attempt);
-  } else {
-    attempt();
-  }
-})();
-
-(function hideSimulatedChat() {
-  function hide() {
-    if (!window.__CSIQ_SDK?.chat) return;
-    ['wings-chat-launcher', 'wings-chat', 'wings-chat-teaser', 'chat-live-status'].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.hidden = true;
-      el.setAttribute('hidden', '');
-      el.setAttribute('aria-hidden', 'true');
+    }); }).then(function () {
+      // The SDK's connect method can resolve without connecting when schema loading fails.
+      // Its connected form includes a new status region; preserve the fallback otherwise.
+      const connected = [...form.querySelectorAll('[role="status"][aria-live="assertive"]')]
+        .some(function (node) { return !oldStatuses.has(node); });
+      if (connected) window.__CSIQ_INQUIRY_CONNECTED = true;
+    }).catch(function (error) {
+      console.warn('[WOLA] ClientScaleIQ form unavailable; retaining inquiry fallback.', error);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hide);
-  else hide();
-})();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', activate, {once: true});
+  else activate();
+}]);
