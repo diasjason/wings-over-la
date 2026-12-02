@@ -31,9 +31,9 @@ test('SDK only takes over after form and chat are present', async () => {
   assert.equal(window.__CSIQ_CHAT_READY, true);
   assert.equal(elements['wings-chat-launcher'].hidden, true);
 });
-test('SDK maps the training-interest selector to the goal custom field', async () => {
+test('SDK maps training interest to the ClientScaleIQ goal field key', async () => {
   let options;
   await setup({connect: (statuses, config) => { options = config; statuses.push({}); }});
   assert.equal(options.target, '#inquiry-form');
-  assert.equal(options.mapping.goal, '#goal');
+  assert.equal(options.mapping.cust_1795546410166, '#goal');
 });

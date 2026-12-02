@@ -29,7 +29,7 @@ window.ClientScaleIQ.push(['on', 'ready', function () {
       target: '#inquiry-form',
       mapping: {
         name: '#name', email: '#email', phone: '#phone', message: '#message',
-        goal: '#goal', sms_service_consent: '#sms-service-consent',
+        cust_1795546410166: '#goal', sms_service_consent: '#sms-service-consent',
         sms_marketing_consent: '#sms-marketing-consent'
       }
     }); }).then(function () {
