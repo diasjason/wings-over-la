@@ -45,6 +45,10 @@ function styleWolaChat(host) {
     .composer input, .cf input { min-width: 0; color: #F7F8FA; background: #07182B; border-color: #64788C; }
     .composer input::placeholder { color: #AAB8C5; }
     .composer button, .capture button { background: #C6A467; color: #07182B; }
+    .wola-chat-credit { padding: 0 12px 10px; background: #183653; color: #AAB8C5;
+      text-align: center; font-size: 10px; line-height: 1.4; }
+    .wola-chat-credit a { color: inherit; text-decoration: none; }
+    .wola-chat-credit a:hover { color: #F7F8FA; text-decoration: underline; }
     .capture { background: #183653; color: #F7F8FA; border-color: rgba(170,184,197,.3); }
     .err { color: #FFB4AB; }
     .launcher { background: #C6A467; color: #07182B; border: 1px solid rgba(247,248,250,.6); }
@@ -64,6 +68,18 @@ function styleWolaChat(host) {
     subtitle.textContent = 'Flight training & aircraft rentals';
     title.appendChild(subtitle);
     head.insertBefore(logo, title);
+  }
+  const panel = root.querySelector('.panel');
+  if (panel) {
+    const credit = document.createElement('div');
+    credit.className = 'wola-chat-credit';
+    const link = document.createElement('a');
+    link.href = 'https://www.clientscaleiq.com/';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Powered by ClientScaleIQ';
+    credit.appendChild(link);
+    panel.appendChild(credit);
   }
 }
 
