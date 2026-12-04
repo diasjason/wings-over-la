@@ -280,6 +280,10 @@
   line-height: 1.2;
   margin: 0;
 }
+#fleet-N5332L h3 {
+  letter-spacing: 0;
+  word-spacing: .06em;
+}
 .fleet-card-compact .academy-card-copy > p {
   margin: 10px 0 22px;
 }
