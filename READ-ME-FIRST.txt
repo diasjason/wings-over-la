@@ -28,7 +28,7 @@ WHAT TO EXPECT
   Reduced-motion or data-saving preferences can intentionally show the poster.
 
 ONLINE VERSION
-https://wings-over-la-flight-academy.clientscaleiq.chatgpt.site/
+https://www.wingsoverla.net/
 
 EXPORT NOTES
 Only local page/asset paths were adapted in this preview copy so it opens by
