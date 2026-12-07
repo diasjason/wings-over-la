@@ -1,19 +1,8 @@
 /* Single source for the Google review total shown beside the 5.0 rating
    on the homepage and the contact page.
-
-   PLACEHOLDER — this is not a verified Google review count. Do not publish NN.
-   Checked 2026-12-07:
-   - Nothing in this repo stores a review total, and no page has
-     schema.org aggregateRating markup.
-   - The signed-out Google Maps listing for Wings Over L.A. Aviation LLC
-     (cid 5757536570054862984) showed "5.0" and five stars, in a limited
-     view with no review count.
-   - Public directories disagree and were not used: flightschools.aero
-     says 49 Google reviews (sync noted as July 31, 2026); exa.ai and a
-     commercialpilotstraining.com snippet say 50.
-   Replace the value below with the live total from that Google listing.
-   The visible rating stays 5.0, which is what that listing displayed. */
-window.WINGS_GOOGLE_REVIEW_COUNT = "NN";
+   The owner set this display to "50+" on 2026-12-07. The "+" is part of
+   the value and is written with textContent so it renders as a plus sign. */
+window.WINGS_GOOGLE_REVIEW_COUNT = "50+";
 
 (() => {
   const count = window.WINGS_GOOGLE_REVIEW_COUNT;

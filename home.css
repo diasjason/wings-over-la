@@ -376,7 +376,7 @@ body.home-page{--navy:#07182B;--deep:#07182B;--blue:#C6A467;--electric:#C6A467;-
 
 @media(max-width:600px){.home-page .section.path-section{padding-top:36px}.home-page .path-section .section-head h2{font-size:clamp(30px,8.7vw,38px);line-height:1.1;margin-bottom:12px}.home-page .path-section .section-head>p{font-size:13px;line-height:1.7}.home-page .path-section .section-head{margin-bottom:22px}}
 
-/* 5.0 matches the rating on the Google listing. The review total is the placeholder in google-reviews-config.js. */
+/* 5.0 is the displayed rating. The review total, including the plus sign, comes from google-reviews-config.js. */
 .aviation-theme.home-page .flight-review-rating .flight-review-stars,
 .aviation-theme.home-page .flight-review-rating strong { color: #C6A467; }
 .aviation-theme.home-page .flight-review-rating .flight-review-count { color: #DCE7F0; }
