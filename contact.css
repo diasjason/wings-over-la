@@ -197,9 +197,9 @@ body.interior-page main > .section:has(.contact-layout) { padding-top: 24px; }
 .contact-score-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .contact-score { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
 .aviation-theme .contact-review-marquee .contact-score > strong { font-size: 65px; line-height: 1; font-weight: 600; color: #C6A467; background-image: linear-gradient(110deg, #C6A467 25%, #F7F8FA 47%, #DCE7F0 50%, #C6A467 70%); background-size: 250% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 12px rgb(198 164 103 / .28)); }
-.aviation-theme .contact-review-marquee .contact-score > span { font-size: 22px; color: #AAB8C5; }
 .aviation-theme .contact-review-marquee .contact-score-caption > .contact-review-stars { display: block; font-size: 20px; text-shadow: 0 0 12px rgb(198 164 103 / .38); }
-.aviation-theme .contact-review-marquee .contact-score-caption > p { margin: 5px 0 0; font-size: 11px; color: #AAB8C5; }
+.aviation-theme .contact-review-marquee.review-wall .contact-score-caption > p.contact-review-count { margin: 6px 0 0; font-size: 16px; line-height: 1.35; font-weight: 500; letter-spacing: .01em; color: #F7F8FA; }
+.aviation-theme .contact-review-marquee.review-wall .contact-review-count > b { color: #C6A467; font-weight: 700; font-size: 18px; letter-spacing: .02em; }
 .aviation-theme .contact-review-marquee .contact-review-heading { margin: 0; font-family: Manrope, sans-serif; font-size: 29px; line-height: 1.25; font-weight: 600; color: #F7F8FA; }
 .contact-review-viewport { scroll-snap-type: x mandatory; }
 .contact-review-card { width: var(--contact-review-card-width, 250px); scroll-snap-align: start; }
@@ -210,9 +210,11 @@ body.interior-page main > .section:has(.contact-layout) { padding-top: 24px; }
  .aviation-theme .contact-review-marquee .contact-score > strong { animation: contact-rating-shimmer 7s ease-in-out infinite; }
 }
 @media (max-width: 560px) {
- .contact-score-row { gap: 16px; }
- .aviation-theme .contact-review-marquee .contact-score > strong { font-size: 58px; }
+ .contact-score-row { gap: 14px; }
+ .aviation-theme .contact-review-marquee .contact-score > strong { font-size: 52px; }
  .aviation-theme .contact-review-marquee .contact-review-heading { font-size: 26px; }
+ .aviation-theme .contact-review-marquee.review-wall .contact-score-caption > p.contact-review-count { font-size: 15px; }
+ .aviation-theme .contact-review-marquee.review-wall .contact-review-count > b { font-size: 17px; }
 }
 .aviation-theme .contact-review-marquee .review-summary .contact-score-caption > .contact-review-stars { color: #C6A467; }
 
